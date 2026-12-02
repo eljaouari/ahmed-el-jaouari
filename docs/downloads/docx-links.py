@@ -8,15 +8,15 @@ import zipfile
 
 def parse_xml(data):
     scan=data.replace(b'\x00',b'').upper()
-    if b'<!DOCTYPE' in scan or b'<!ENTITY' in scan:raise ValueError('DTD et entités XML refusées')
+    if b'<!DOCTYPE' in scan or b'<!ENTITY' in scan:raise ValueError('XML entities and DTDs are unsupported')
     return ET.fromstring(data)
 
 def extract(path):
     ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main','r':'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
-    if Path(path).stat().st_size>20_000_000:raise ValueError('Fichier trop volumineux')
+    if Path(path).stat().st_size>20_000_000:raise ValueError('File exceeds the size limit')
     with zipfile.ZipFile(path) as z:
-        if sum(i.file_size for i in z.infolist())>40_000_000:raise ValueError('Archive décompressée trop volumineuse')
-        if any('vbaproject' in n.lower() for n in z.namelist()):raise ValueError('Projet VBA refusé')
+        if sum(i.file_size for i in z.infolist())>40_000_000:raise ValueError('Uncompressed archive exceeds the size limit')
+        if any('vbaproject' in n.lower() for n in z.namelist()):raise ValueError('VBA projects are unsupported')
         doc=parse_xml(z.read('word/document.xml'));rels={}
         if 'word/_rels/document.xml.rels' in z.namelist():
             for r in parse_xml(z.read('word/_rels/document.xml.rels')):
@@ -28,7 +28,7 @@ def extract(path):
             for a in p.findall('.//w:hyperlink',ns):
                 target=rels.get(a.get('{'+ns['r']+'}id'))
                 if target:links.append({'url':target,'anchor':''.join(t.text or '' for t in a.findall('.//w:t',ns)),'passage':text})
-        return {'title':paragraphs[0] if paragraphs else '', 'paragraphs':paragraphs,'links':links,'limits':['Champs Word, notes, commentaires et URL en texte simple non analysés.']}
+        return {'title':paragraphs[0] if paragraphs else '', 'paragraphs':paragraphs,'links':links,'limits':['Word fields, notes, comments and plain-text URLs are outside the scope of this extractor.']}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('file');args=parser.parse_args()

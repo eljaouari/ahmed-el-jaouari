@@ -1,9 +1,5 @@
-# Les Cahiers du code — Ahmed El Jaouari
+# Ahmed El Jaouari
 
-Documentation et outils pour analyser des corpus.
+Open-source tools, technical experiments, and research.
 
-Site : https://eljaouari.github.io/ahmed-el-jaouari/
-
-Le dossier docs/ contient le site statique. Le script DOCX est disponible dans docs/downloads/ et utilise uniquement la bibliothèque standard de Python, sans appel réseau. Licence du code : docs/downloads/LICENSE.
-
-Ne pas déposer de document personnel ou de secret dans les issues publiques.
+[Visit the site](https://eljaouari.github.io/ahmed-el-jaouari/). The Python tool in docs/downloads extracts citations from Word documents locally. See docs/downloads/LICENSE for its MIT license.
