@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eljaouari.github.io/ahmed-el-jaouari/sitemap.xml
