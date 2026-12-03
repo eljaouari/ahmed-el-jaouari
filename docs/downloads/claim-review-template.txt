@@ -1,0 +1,26 @@
+CLAIM REVIEW WORKSHEET
+Copy one record for each claim you check.
+
+Page URL:
+Exact sentence:
+What decision could a reader make from this claim?
+Original source URL:
+Source section or table:
+Publication date:
+Period measured (for statistics):
+Population and denominator (for statistics):
+Product version, plan and region (when relevant):
+Date checked:
+Finding and supporting passage:
+Uncertainty or conflicting evidence:
+Decision (keep / qualify / correct / remove):
+Replacement wording:
+Next review trigger:
+Reviewer:
+
+Illustrative example. No survey data is asserted.
+Sentence: "60% of businesses use the tool."
+Source wording: "60% of respondents said they had tried the tool."
+Finding: The sentence broadens respondents to all businesses and changes a
+reported trial into ongoing use. The source population and period are missing.
+Decision: Find the original methodology before retaining a numerical claim.

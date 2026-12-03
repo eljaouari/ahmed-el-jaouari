@@ -5,18 +5,18 @@
 <body class="docs"><a class="skip" href="#main">Skip to content</a><div class="wrap"><header class="masthead">
 <a class="brand" href="./index.html"><span class="mark" aria-hidden="true">AEJ</span>Ahmed El Jaouari</a>
 <nav class="nav" aria-label="Main navigation"><a href="./index.html#resources">Resources</a><a href="./methode-editoriale.html">Editorial notes</a><a href="./auteur.html">About</a></nav></header>
-<main id="main"><article class="reading"><div class="eyebrow">Python · Word documents</div><h1>Extract citations and their context from a Word document</h1><p class="muted">Use Python to collect links, anchor text and surrounding paragraphs from a DOCX file on your own computer.</p><div class="meta">Ahmed El Jaouari · December 2, 2026</div><p><a class="button" href="./downloads/docx-links.py" download>Download the script</a> <a href="./downloads/LICENSE">MIT license</a></p><h2>Turn citations into a reviewable inventory</h2>
-<p>Before checking whether an expert article&#x27;s sources are current, you need to know which sources it cites. If the working draft is in Word, copying links manually is slow and easy to repeat inconsistently.</p>
-<p>This Python tool extracts external HTTP and HTTPS hyperlinks from a DOCX file and keeps the surrounding paragraph. It supports an editorial evidence workflow: inventory first, then assess the source and the claim it is meant to support. Extraction alone does not verify facts or establish source quality.</p>
+<main id="main"><article class="reading"><div class="eyebrow">Python · Word documents</div><h1>Extract citations and their context from a Word document</h1><p class="muted">Use Python to collect links, anchor text and surrounding paragraphs from a DOCX file on your own computer.</p><div class="meta">Ahmed El Jaouari · December 2, 2026</div><p><a class="button" href="./downloads/docx-links.py" download>Download the script</a> <a href="./downloads/LICENSE">MIT license</a></p><p>You can collect the external links in a Word document without opening Word. Download the Python script below, run it on a DOCX file, and you’ll get each URL with its anchor text and surrounding paragraph. Use that inventory to decide which claims need a source check.</p>
+<h2>Turn citations into a reviewable inventory</h2>
+<p>The script keeps the paragraph so you can see why a link appears in your draft. After extraction, read the source against the claim it is meant to support.</p>
 <h2>Run the local extractor</h2>
-<p>Download the script from this page and run it with Python 3:</p>
+<p>Save the script and your document in the same folder. Open a terminal in that folder and run it with Python 3:</p>
 <pre><code>python3 docx-links.py expert-article.docx</code></pre>
 <p>To retain the inventory:</p>
 <pre><code>python3 docx-links.py expert-article.docx &gt; citation-inventory.json</code></pre>
 <p>The script uses the standard library. It reads a local file and prints JSON. It does not open Word, follow the links or send your document to a remote service.</p>
 <h2>Why the paragraph matters</h2>
 <p>A link does not tell you whether it supports a statistic, provides background or points to a tool. Its paragraph gives a reviewer a place to start. Ask which specific claim the source supports and whether that claim appears in the source.</p>
-<p>For a small consulting or training business, begin with the articles most important to demonstrating expertise. The result is a worklist, not a trust score. Many citations do not automatically make an article more reliable than a few well-chosen references.</p>
+<p>Begin with an article whose sources you actually need to review. The result is a worklist, not a trust score. Many citations do not automatically make an article more reliable than a few well-chosen references.</p>
 <h2>How extraction works</h2>
 <p>A DOCX file is a ZIP container. The main text is generally in <code>word/document.xml</code>; its external hyperlinks are connected through a relationships file. The extractor maps relationship identifiers to URLs, then reads each hyperlink&#x27;s text and paragraph.</p>
 <p>Internal bookmarks are not external citations. Embedded files are not opened. A hyperlink label is not proof that the target contains the claimed evidence.</p>
@@ -24,7 +24,7 @@
 <h2>Record the limits</h2>
 <p>Word can represent references in several ways. Hyperlinks stored as fields, notes, comments and plain-text URLs need additional handling. Images may contain claims that text extraction cannot read. Tracked changes require review of the original.</p>
 <p>The script rejects VBA projects, oversized archives and XML entity declarations. These are processing checks, not an antivirus guarantee. Keep the original file and work in a trusted local environment.</p>
-<h2>Move from inventory to maintenance</h2>
-<p>Add a claim identifier, source status, date checked and review decision to relevant citations. If a price or procedure has changed, update the affected passage. An old publication date alone is not a reason to discard a source.</p>
+<h2>Turn the output into a review</h2>
+<p>Download the <a href="https://eljaouari.github.io/ahmed-el-jaouari/downloads/claim-review-template.txt">claim review worksheet</a> and copy one record for each citation you need to inspect. Add the exact claim, the source passage, the date checked and your decision. If a price or procedure has changed, update the affected passage. An old publication date alone is not a reason to discard a source.</p>
 <p>Useful extensions include duplicate-source detection, redirect recording and comparisons between revisions. Keep automated findings separate from editorial decisions: a failed HTTP request calls for investigation; it does not prove a source has disappeared.</p>
 <p>The code uses the MIT licence linked on this page. No account or paid product is required.</p></article></main><footer><span>© Ahmed El Jaouari</span><a href="./confidentialite.html">Privacy</a></footer></div></body></html>

@@ -1,0 +1,28 @@
+PAGE REVIEW SHORTLIST
+Use this worksheet to choose a manageable group of pages.
+
+Page URL:
+Claim or instruction to check:
+Reader action affected:
+Consequence if the claim is wrong:
+Evidence of change (announcement, release note, correction, price change):
+Primary source URL and relevant section:
+Readers exposed (measurement, period, or unknown):
+Reason to review this page before the others:
+Owner:
+Review decision:
+Date checked:
+Next review trigger:
+
+Selection method
+1. Put a known incorrect or changed claim that affects a reader's action first.
+2. Then inspect consequential claims with a credible change signal.
+3. Use comparable audience data to order otherwise similar candidates.
+4. Keep missing measurements marked unknown.
+5. After each review, adjust the list using what you actually found.
+
+Illustrative scenarios. These are not measured results.
+API guide: a provider has announced deprecation. Verify the supported steps.
+Price guide: a vendor has changed its pricing page. Check the quoted terms.
+Historical essay: it describes a stated past period. Check whether current
+wording presents that result as today's situation before treating age as an error.
