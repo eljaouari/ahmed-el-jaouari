@@ -19,6 +19,7 @@
 <p>Begin with an article whose sources you actually need to review. The result is a worklist, not a trust score. Many citations do not automatically make an article more reliable than a few well-chosen references.</p>
 <h2>How extraction works</h2>
 <p>A DOCX file is a ZIP container. The main text is generally in <code>word/document.xml</code>; its external hyperlinks are connected through a relationships file. The extractor maps relationship identifiers to URLs, then reads each hyperlink&#x27;s text and paragraph.</p>
+<p>For relationship-backed links, the identifier connects the hyperlink text to its target. You can inspect a WordprocessingML example in <a href="https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.hyperlink?view=openxml-3.0.1">Microsoft’s hyperlink reference</a>.</p>
 <p>Internal bookmarks are not external citations. Embedded files are not opened. A hyperlink label is not proof that the target contains the claimed evidence.</p>
 <p>Microsoft&#x27;s <a href="https://learn.microsoft.com/en-us/office/open-xml/word/structure-of-a-wordprocessingml-document">WordprocessingML document structure</a> provides background for extending the parser. Additional structures require explicit support and tests.</p>
 <h2>Record the limits</h2>
